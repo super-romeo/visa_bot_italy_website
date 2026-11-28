@@ -1,0 +1,91 @@
+/* Стили сайта — палитра и элементы смоков (навык sozdanie-smoka, references/dizain.md, СМ-04).
+   Тёмной темы нет. Решение Владельца 28.11.2026: «Удали все стили и используй стили, которые мы используем в смоках». */
+:root{
+  --bg:#fcfcfc;--fg:#05080b;--muted-fg:#5c646f;--border:#dfe1e5;--card:#ffffff;--alt:#f7f8f9;
+  --primary:#006acf;--soft:#d6efff;--digit:#b1ddff;--navy:#0b223e;--ring:#0086dd;
+  --num:var(--primary); /* крупный счётчик и дни */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--primary)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h1{font-size:32px;line-height:1.2;margin:22px 0 14px}
+h2{font-size:24px;line-height:1.25;margin:44px 0 14px}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin-bottom:8px}
+.sub{color:var(--muted-fg);font-size:18px;margin-bottom:24px}
+.dim{color:var(--muted-fg);font-size:14px}
+
+/* Шапка: на главной — имя сайта; в справочниках — плашка над заголовком («бровь») */
+header{display:inline-block;margin-top:28px;background:var(--soft);color:var(--primary);
+  font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.2px;
+  border-radius:9999px;padding:6px 16px;line-height:1.5}
+header:has(.logo){display:block;background:none;color:var(--fg);padding:0;border-radius:0;
+  text-transform:none;letter-spacing:0;font-size:16px}
+.logo{font-weight:700;letter-spacing:-.01em}
+.logo span{color:var(--primary)}
+/* privacy.html без шапки */
+.wrap>h1:first-child{margin-top:40px}
+
+/* Карточки */
+.card,.counter,.two{background:var(--card);border:1px solid var(--border);border-radius:21.6px}
+.card{padding:24px 28px;margin-bottom:12px}
+.card b{display:block;margin-bottom:4px}
+.two{padding:20px 24px;margin:16px 0}
+
+/* Таблица «когда открывалась запись» */
+.counter{padding:28px 32px;margin:28px 0;text-align:center}
+.counter .num{font-size:48px;font-weight:700;line-height:1;color:var(--num)}
+.counter .lbl{color:var(--muted-fg);font-size:15px}
+.counter .since{color:var(--muted-fg);font-size:13px;margin-top:10px}
+.vidy{width:100%;border-collapse:collapse;margin-top:14px;text-align:left}
+.vidy th{color:var(--muted-fg);font-weight:500;font-size:13px;padding:6px 8px;border-bottom:1px solid var(--border)}
+.vidy th:last-child{text-align:right}
+.vidy td{padding:12px 8px;border-bottom:1px solid var(--border);font-size:15px;vertical-align:middle}
+.vidy tr:last-child td{border-bottom:0}
+.vidy td.d{font-size:40px;font-weight:700;line-height:1;color:var(--num);text-align:right;white-space:nowrap}
+.vidy small{display:block;color:var(--muted-fg);font-size:12px;margin-top:2px}
+
+/* Основная кнопка — «пилюля» */
+.cta{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;
+  font-weight:600;font-size:16px;padding:16px 32px;border-radius:9999px;margin:24px 0 8px}
+.cta:hover{opacity:.9}
+.cta:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.cta-note{color:var(--muted-fg);font-size:14px;text-align:center;margin-bottom:32px}
+/* Вторая кнопка */
+.btn{display:inline-block;margin:6px 0 0;padding:10px 24px;border:1px solid var(--border);border-radius:9999px;
+  color:var(--fg);background:var(--card);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{opacity:.9}
+
+/* Выноски */
+.honest,.note{background:var(--soft);border-radius:12px;padding:16px 20px;margin:24px 0;color:var(--fg)}
+.honest p:last-child{margin-bottom:0}
+
+/* Справочники */
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--alt);border:1px solid var(--border);
+  border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+details{background:var(--card);border:1px solid var(--border);border-radius:16px;margin:10px 0}
+summary{cursor:pointer;padding:14px 20px;font-weight:600}
+details>div{padding:0 20px 10px}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 14px}
+.faq b{display:block}
+
+/* Подвал */
+footer{background:var(--navy);color:#c9d3e0;font-size:14px;border-radius:21.6px;padding:24px 28px 10px;margin-top:48px}
+footer a{color:#fff}
+
+@media(max-width:520px){h1{font-size:26px}h2{font-size:21px}.counter{padding:22px 18px}.card{padding:20px}.vidy td.d{font-size:32px}}
+@media print{
+  body{background:#fff;font-size:13px}
+  .btn{display:none}
+  details{border:0;background:none}details>div{padding:0}summary{padding:12px 0 4px;font-size:19px}
+  img{max-width:70%;break-inside:avoid}
+  footer{background:none;color:var(--muted-fg);padding:16px 0 0;border-top:1px solid var(--border);border-radius:0}
+  footer a{color:var(--primary)}
+}
