@@ -38,6 +38,7 @@ header:has(.logo){display:block;background:none;color:var(--fg);padding:0;border
 .card{padding:24px 28px;margin-bottom:12px}
 .card b{display:block;margin-bottom:4px}
 .two{padding:20px 24px;margin:16px 0}
+.two>:last-child{margin-bottom:0}
 
 /* Таблица «когда открывалась запись» */
 .counter{padding:28px 32px;margin:28px 0;text-align:center}
