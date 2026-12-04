@@ -63,6 +63,7 @@ header:has(.logo){display:block;background:none;color:var(--fg);padding:0;border
 .btn{display:inline-block;margin:6px 0 0;padding:10px 24px;border:1px solid var(--border);border-radius:9999px;
   color:var(--fg);background:var(--card);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .btn:hover{opacity:.9}
+.btn-wide{display:block;text-align:center;text-decoration:none;font-size:16px;padding:15px 32px;margin:0 0 8px}
 
 /* Выноски */
 .honest,.note{background:var(--soft);border-radius:12px;padding:16px 20px;margin:24px 0;color:var(--fg)}
