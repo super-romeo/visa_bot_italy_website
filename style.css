@@ -72,6 +72,8 @@ header:has(.logo){display:block;background:none;color:var(--fg);padding:0;border
 /* Выноски */
 .honest,.note{background:var(--soft);border-radius:12px;padding:16px 20px;margin:24px 0;color:var(--fg)}
 .honest p:last-child{margin-bottom:0}
+/* Оговорка «частная услуга» на страницах спроса (модерация Google, 04.12.2026) */
+.honest .private{margin-top:10px;padding-top:10px;border-top:1px solid var(--digit)}
 
 /* Справочники */
 code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--alt);border:1px solid var(--border);
