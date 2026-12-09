@@ -97,3 +97,7 @@ footer a{color:#fff}
   footer{background:none;color:var(--muted-fg);padding:16px 0 0;border-top:1px solid var(--border);border-radius:0}
   footer a{color:var(--primary)}
 }
+
+/* SlotCatch name above the consulate pill on demand pages (owner 09.12.2026 «7а») */
+.brandbar{margin-top:20px;font-size:22px}
+.brandbar + header{margin-top:12px}
