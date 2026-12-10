@@ -61,7 +61,10 @@ header:has(.logo){display:block;background:none;color:var(--fg);padding:0;border
 /* Две равные кнопки рядом (Telegram и Facebook) */
 .cta-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0 8px}
 .cta-pair .cta{margin:0}
-@media(max-width:520px){.cta-pair{grid-template-columns:1fr}}
+.cta-pair{grid-template-columns:repeat(3,1fr)}
+.cta-pair .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:14px 18px}
+.cta .ico{width:20px;height:20px;flex:none;fill:currentColor}
+@media(max-width:600px){.cta-pair{grid-template-columns:1fr}}
 .cta-note{color:var(--muted-fg);font-size:14px;text-align:center;margin-bottom:32px}
 /* Вторая кнопка */
 .btn{display:inline-block;margin:6px 0 0;padding:10px 24px;border:1px solid var(--border);border-radius:9999px;
