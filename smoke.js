@@ -36,13 +36,6 @@ function track(goal) {
    текст в ссылке; короткая ссылка wa.me/message/ и профиль Facebook готовый текст не берут — по нажатию текст
    копируется, под кнопками подсказка «вставьте в чат», затем переход. */
 (function () {
-  var GREET = {
-    en: "Hello, I'd like to know more about your help with: ", es: "Hola, quiero saber más sobre su ayuda con: ",
-    pt: "Olá, quero saber mais sobre a ajuda com: ", fr: "Bonjour, je voudrais en savoir plus sur votre aide pour : ",
-    de: "Hallo, ich möchte mehr über Ihre Hilfe erfahren: ", ru: "Здравствуйте, хочу узнать подробнее об услуге: ",
-    he: "שלום, אשמח לשמוע עוד על העזרה בנושא: ", ko: "안녕하세요, 다음 업무에 대해 더 알고 싶습니다: ",
-    ka: "გამარჯობა, მინდა მეტი გავიგო ამ მომსახურების შესახებ: "
-  };
   var COPIED = {
     en: "Message copied — paste it into the chat.", es: "Mensaje copiado: péguelo en el chat.",
     pt: "Mensagem copiada — cole no chat.", fr: "Message copié — collez-le dans la discussion.",
@@ -51,11 +44,49 @@ function track(goal) {
     ka: "შეტყობინება დაკოპირდა — ჩასვით ჩატში."
   };
 
+  /* Текст по образцу Владельца 16.12.2026, на всех страницах и языках: «Здравствуйте,
+     хочу узнать подробнее об услуге поимки слота: "Туристическая виза" в консульстве Италии в Белграде».
+     Услуга и консульство — из шапки страницы («консульство · услуга»). */
+  var TEMPLATE = {
+    ru: function (svc, place) {
+      return "Здравствуйте,\nхочу узнать подробнее об услуге поимки слота: \"" + svc + "\" в " + place
+        .replace(/^Генеральное консульство/, "генеральном консульстве")
+        .replace(/^Консульство/, "консульстве").replace(/^Посольство/, "посольстве");
+    },
+    en: function (svc, place) {
+      return "Hello,\nI'd like to know more about the slot-catching service: \"" + svc + "\" at the " + place;
+    },
+    es: function (svc, place) {
+      return "Hola:\nquiero saber más sobre el servicio de captura de citas: \"" + svc + "\" en " +
+        (/^(Agencia|Embajada)/.test(place) ? "la " : "el ") + place;
+    },
+    pt: function (svc, place) {
+      return "Olá,\nquero saber mais sobre o serviço de captura de vagas: \"" + svc + "\" " +
+        (/^Embaixada/.test(place) ? "na " : "no ") + place;
+    },
+    fr: function (svc, place) {
+      return "Bonjour,\nje voudrais en savoir plus sur le service de capture de créneaux : « " + svc + " » au " +
+        place.charAt(0).toLowerCase() + place.slice(1);
+    },
+    de: function (svc, place) {
+      return "Hallo,\nich möchte mehr über den Service zum Ergattern freier Termine erfahren: „" + svc + "“ beim " + place;
+    },
+    he: function (svc, place) {
+      return "שלום,\nאשמח לשמוע עוד על שירות תפיסת התורים: \"" + svc + "\" ב" + place;
+    },
+    ko: function (svc, place) {
+      return "안녕하세요,\n" + place + "의 \"" + svc + "\" 예약 슬롯 확보 서비스에 대해 더 알고 싶습니다.";
+    },
+    ka: function (svc, place) {
+      return "გამარჯობა,\nმინდა მეტი გავიგო სლოტის დაჭერის მომსახურების შესახებ: \"" + svc + "\" — " + place;
+    }
+  };
+
   function message(lang) {
     var h = document.querySelector("header");
     var parts = h ? h.textContent.split(" · ") : [];
-    var subject = parts.length === 2 ? parts[1].trim() + " — " + parts[0].trim() : "SlotCatch";
-    return (GREET[lang] || GREET.en) + subject + " (" + location.host + location.pathname + ")";
+    if (parts.length !== 2) return "SlotCatch (" + location.host + location.pathname + ")";
+    return (TEMPLATE[lang] || TEMPLATE.en)(parts[1].trim(), parts[0].trim());
   }
 
   function copyOld(text) {
