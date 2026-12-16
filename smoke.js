@@ -32,8 +32,9 @@ function track(goal) {
 
 /* Сообщение по умолчанию в кнопках связи (слово Владельца 16.12.2026): «Здравствуйте, я хочу узнать подробнее
    об услуге такой-то в консульстве таком-то». Услуга и консульство — из <header> страницы («консульство · услуга»),
-   язык — из <html lang>. Telegram берёт текст в ссылке; ссылка WhatsApp wa.me/message/ и профиль Facebook готовый
-   текст не берут — по нажатию текст копируется, под кнопками подсказка «вставьте в чат», затем переход. */
+   язык — из <html lang>. Telegram и WhatsApp по номеру (wa.me/<номер>, номер — слово Владельца 16.12.2026) берут
+   текст в ссылке; короткая ссылка wa.me/message/ и профиль Facebook готовый текст не берут — по нажатию текст
+   копируется, под кнопками подсказка «вставьте в чат», затем переход. */
 (function () {
   var GREET = {
     en: "Hello, I'd like to know more about your help with: ", es: "Hola, quiero saber más sobre su ayuda con: ",
@@ -80,7 +81,7 @@ function track(goal) {
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var href = a.getAttribute("href") || "";
-      if (href.indexOf("t.me/") >= 0) {
+      if (href.indexOf("t.me/") >= 0 || /wa\.me\/\d+/.test(href)) {
         a.setAttribute("href", href.split("?")[0] + "?text=" + encodeURIComponent(text));
       } else if (href.indexOf("wa.me/") >= 0 || href.indexOf("facebook.com/") >= 0) {
         a.addEventListener("click", function (e) {
