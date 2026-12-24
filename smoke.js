@@ -137,6 +137,30 @@ function track(goal) {
     return (TEMPLATE[lang] || TEMPLATE.en)(parts[1].trim(), parts[0].trim());
   }
 
+  /* Метка рекламы: визит с utm_medium=cpc помнит utm_campaign до закрытия вкладки, и она идёт последней
+     строкой сообщения («Ref: mendoza_ciudadania»). Из адреса — только латиница, цифры, «_» и «-», до 40 знаков.
+     Новый заход с другим utm_medium метку снимает. */
+  function adRef() {
+    var q = {};
+    location.search.slice(1).split("&").forEach(function (p) {
+      var i = p.indexOf("=");
+      if (i > 0) q[p.slice(0, i)] = p.slice(i + 1);
+    });
+    var ref = "";
+    var fresh = "utm_medium" in q;
+    if (fresh && q.utm_medium.toLowerCase() === "cpc") {
+      ref = q.utm_campaign || "";
+      try { ref = decodeURIComponent(ref); } catch (e) {}
+      ref = ref.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+    }
+    try {
+      if (!fresh) ref = sessionStorage.getItem("ad_ref") || "";
+      else if (ref) sessionStorage.setItem("ad_ref", ref);
+      else sessionStorage.removeItem("ad_ref");
+    } catch (e) {}
+    return ref;
+  }
+
   function copyOld(text) {
     var t = document.createElement("textarea");
     t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
@@ -155,7 +179,8 @@ function track(goal) {
 
   function init() {
     var lang = (document.documentElement.lang || "en").slice(0, 2);
-    var text = message(lang);
+    var ref = adRef();
+    var text = message(lang) + (ref ? "\nRef: " + ref : "");
     var links = document.querySelectorAll("a.cta");
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
