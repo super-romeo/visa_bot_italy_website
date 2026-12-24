@@ -104,3 +104,9 @@ footer a{color:#fff}
 /* SlotCatch name above the consulate pill on demand pages (owner 09.12.2026 «7а») */
 .brandbar{margin-top:20px;font-size:22px}
 .brandbar + header{margin-top:12px}
+
+/* Переключатель языков справа от имени сайта (слово Владельца 24.12.2026: страницы на языках страны) */
+.brandbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.brandbar a.logo{color:inherit;text-decoration:none}
+.langs{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}
+.langs a,.langs b{padding:6px 0}
