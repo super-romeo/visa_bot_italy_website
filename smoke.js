@@ -62,30 +62,49 @@ function track(goal) {
   /* Текст по образцу Владельца 16.12.2026, на всех страницах и языках: «Здравствуйте,
      хочу узнать подробнее об услуге поимки слота: "Туристическая виза" в консульстве Италии в Белграде».
      Услуга и консульство — из шапки страницы («консульство · услуга»). */
+  /* Предлог с артиклем — только перед знакомым первым словом; прочие места (экзамены, пункты, ведомства) — через тире:
+     «en la Oficina», «beim Bürgeramt», но «— Migración Colombia». Пары — [предлог, какие слова]. */
+  function at(place) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i][1].test(place)) return arguments[i][0] + place;
+    return "— " + place;
+  }
+
   var TEMPLATE = {
     ru: function (svc, place) {
-      return "Здравствуйте,\nхочу узнать подробнее об услуге поимки слота: \"" + svc + "\" в " + place
-        .replace(/^Генеральное консульство/, "генеральном консульстве")
-        .replace(/^Консульство/, "консульстве").replace(/^Посольство/, "посольстве");
+      var where = place.replace(/^(Генеральное консульство|Генконсульство|Консульство|Посольство)(?= )/, function (w) {
+        return "в " + w.charAt(0).toLowerCase() + w.slice(1).replace("ное ", "ном ").replace(/о$/, "е");
+      }).replace(/^Визовый центр(?= )/, "в визовом центре");
+      return "Здравствуйте,\nхочу узнать подробнее об услуге поимки слота: \"" + svc + "\" " +
+        (where === place ? "— " : "") + where;
     },
     en: function (svc, place) {
-      return "Hello,\nI'd like to know more about the slot-catching service: \"" + svc + "\" at the " + place;
+      var known = /\b(consulate|embassy|mission|commission|office|cent(re|er)|agency|agent|station|venue|kendra|department|court|authority|council|university|school|section|branch|registry|directorate|clinic|college|institute)\b/i;
+      return "Hello,\nI'd like to know more about the slot-catching service: \"" + svc + "\"" +
+        (known.test(place) ? " at the " : " — ") + place;
     },
     es: function (svc, place) {
-      return "Hola:\nquiero saber más sobre el servicio de captura de citas: \"" + svc + "\" en " +
-        (/^(Agencia|Embajada)/.test(place) ? "la " : "el ") + place;
+      return "Hola:\nquiero saber más sobre el servicio de captura de citas: \"" + svc + "\" " + at(place,
+        ["en la ", /^(Agencia|Embajada|Oficina|Unidad|Policía|Estación|Planta|Dirección|Ventanilla|Gerencia|Jefatura|Sede|Sucursal|Intendencia|Sección)(?= )/i],
+        ["en el ", /^(Consulado|Viceconsulado|Registro|Centro|Área|Servicio|Módulo|Departamento|Vacunatorio|Instituto|Institut|Ayuntamiento|Ajuntament)(?= )/]);
     },
     pt: function (svc, place) {
-      return "Olá,\nquero saber mais sobre o serviço de captura de vagas: \"" + svc + "\" " +
-        (/^Embaixada/.test(place) ? "na " : "no ") + place;
+      return "Olá,\nquero saber mais sobre o serviço de captura de vagas: \"" + svc + "\" " + at(place,
+        ["na ", /^(Embaixada|Conservatória|Polícia|CIRETRAN|Câmara|Segurança)(?= )/],
+        ["no ", /^(Consulado|Consulado-Geral|Vice-Consulado|Posto|Detran|Detran-[A-Z]{2}|Vapt|Serviço|Centro|Instituto|Expresso|Atendimento|Complexo|Registo)(?= )/]);
     },
     fr: function (svc, place) {
+      var low = place.charAt(0).toLowerCase() + place.slice(1);
+      var where = at(place,
+        ["à l'", /^(Ambassade|Institut|Alliance|Assurance|Administration|Office)(?= )/],
+        ["à la ", /^(Préfecture|Commission|Salle|Station|Chambre|Commune)(?= )/],
+        ["au ", /^(Consulat|Centre|Service|Bureau|Guichet)(?= )/i]);
       return "Bonjour,\nje voudrais en savoir plus sur le service de capture de créneaux : « " + svc + " » " +
-        (/^Ambassade/.test(place) ? "à l'" : "au ") + place.charAt(0).toLowerCase() + place.slice(1);
+        where.replace(/^(à l'|à la |au ).*/, function (m, pre) { return pre + low; });
     },
     de: function (svc, place) {
-      return "Hallo,\nich möchte mehr über den Service zum Ergattern freier Termine erfahren: „" + svc + "“ " +
-        (/^Botschaft/.test(place) ? "bei der " : "beim ") + place;
+      return "Hallo,\nich möchte mehr über den Service zum Ergattern freier Termine erfahren: „" + svc + "“ " + at(place,
+        ["bei der ", /^(Botschaft|IHK|\S+(stelle|behörde|direktion|hauptmannschaft))(?= )/],
+        ["beim ", /^(Konsulat|\S*konsulat|\S+amt|\S+gericht|Bürgerbüro|Sanitätsdienst|Instituto)(?= )/]);
     },
     he: function (svc, place) {
       return "שלום,\nאשמח לשמוע עוד על שירות תפיסת התורים: \"" + svc + "\" ב" + place.replace(/^ה/, "");
