@@ -123,4 +123,4 @@ footer a{color:#fff}
 
 /* Логотип перед именем сайта (слово Владельца 31.12.2026); исходник — src/img/logo/light/logo.svg проекта visa_bot_italy */
 .logo::before{content:"";display:inline-block;width:1.35em;height:1.35em;margin-inline-end:.3em;vertical-align:-.32em;
-  background:url(/logo.svg?v=1) center/contain no-repeat}
+  background:url(/logo.svg?v=2) center/contain no-repeat}
