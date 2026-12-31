@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="r"><rect width="64" height="64" rx="12"/></clipPath><g clip-path="url(#r)"><rect width="22" height="64" fill="#009246"/><rect x="21" width="22" height="64" fill="#ffffff"/><rect x="42" width="22" height="64" fill="#ce2b37"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 20 356 356" role="img" aria-labelledby="title">
+  <title id="title">SlotCatch</title>
+  <rect x="46.5" y="79" width="307" height="290" rx="72" fill="#0035B2"/>
+  <rect x="84" y="116" width="232" height="215" rx="43" fill="#398BE5"/>
+  <rect x="117" y="29" width="53" height="102" rx="26.5" fill="#001D79" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="230" y="29" width="53" height="102" rx="26.5" fill="#001D79" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M134 221 L192 271 L275 170" fill="none" stroke="#FFD408" stroke-width="49" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
