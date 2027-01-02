@@ -200,6 +200,14 @@ function track(goal) {
     var lang = (document.documentElement.lang || "en").slice(0, 2);
     var ref = adRef();
     var text = message(lang) + (ref ? "\nRef: " + ref : "");
+    /* Письмо: тема — заголовок страницы, текст — то же готовое сообщение; переводы строк в mailto — CRLF */
+    var h1 = document.querySelector("h1");
+    var mails = document.querySelectorAll('a[href^="mailto:"]');
+    for (var j = 0; j < mails.length; j++) {
+      mails[j].setAttribute("href", mails[j].getAttribute("href").split("?")[0] +
+        "?subject=" + encodeURIComponent(h1 ? h1.textContent.trim() : "SlotCatch") +
+        "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n")));
+    }
     var links = document.querySelectorAll("a.cta");
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
